@@ -1,0 +1,28 @@
+<div 
+  class="wrapper"
+  [style.left]="item().x + '%'"
+  [style.top]="item().y + '%'"
+  [style.width]="item().width + '%'"
+  [style.height]="item().height + '%'"
+  (click)="setEditMode($event)"
+>
+  @if(isEditMode()){
+    <textarea 
+      #textArea
+      class="textarea"
+      resizeObserver (resizeEvent)="onResized($event)"
+      (keydown.enter)="saveText(); $event.preventDefault()"
+      (blur)="saveText()"
+      (click)="$event.stopPropagation()"
+      [formControl]="commentTextCtrl"
+      placeholder="Введите текст аннотации..."
+      (mousedown)="$event.stopPropagation()"
+      >
+    </textarea>
+  } @else {
+    <div class="readonly">
+      {{item().text}}
+    </div>
+  }
+  <div class="delete" (click)="delete()">&times;</div>
+</div>  

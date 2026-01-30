@@ -1,0 +1,39 @@
+<header>
+  <div class="header__title">
+    {{document()?.name}} 
+  </div>
+  <div class="header__buttons">
+    {{currentScale() | percent}}
+    <button class="header__button" (click)="addScale()">+</button>
+    <button class="header__button" (click)="suspScale()">-</button>
+    <button class="header__button" (click)="save()">Сохранить</button>
+  </div>
+</header>
+<main>
+  @for (item of document()?.pages; track item.number) {
+    <div
+      class="content__image-box"
+      [style.width]="'calc(100% * ' + currentScale() + ')'";
+      (dblclick)="addComment($event, item)"
+    >
+      <img 
+        [attr.id]="'page-' + item.number"
+        class="content__image"
+        src="{{item.imageUrl}}"
+        alt="Страница {{item.number}}"
+      />
+      @for (comment of comments(); track comment.id) {
+        @if (comment.page === item.number){
+          <comment
+            [item]="comment"
+            draggableWithin="page-{{item.number}}"
+            (onDrag)="onDrag($event, comment)"
+            (onDelete)="deleteComment(comment)"
+            (onChange)="onChangeComment($event)"
+            >
+          </comment>
+        }
+      }
+    </div>
+  }
+</main>

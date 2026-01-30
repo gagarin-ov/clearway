@@ -1,0 +1,44 @@
+.wrapper {
+  border-width: 4px;
+  border-color: blue;
+  background-color: beige;
+  z-index: 10;
+  position: absolute;
+  border: black solid 3px;
+  opacity: 0.7;
+  word-wrap: break-word;
+  min-width: 50px;
+  min-height: 20px;
+  text-overflow: ellipsis;
+}
+
+.textarea {
+  background-color: #0000;
+  border: none;
+  width: 100%;
+  height: 100%;
+  min-width: 50px;
+  min-height: 20px;
+}
+
+.delete {
+  left: -20px;
+  top: 0;
+  width: 20px;
+  height: 20px;
+  position: absolute;
+  font-size: 20px;
+  line-height: 20px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.readonly {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  width: 100%;
+  height: 100%;
+}

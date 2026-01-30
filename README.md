@@ -1,27 +1,17 @@
-# Clearway
-
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.0.4.
-
-## Development server
-
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
-
-## Code scaffolding
-
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
-
-## Build
-
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
-
-## Running unit tests
-
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+# Тестовое задание для Clearway integration
+Добрый день!
+Во первых, хочу поблагодарить за интересную задачу, так как работая с прикладным корпоративным кодом редко выдаются подобные.
+Во вторых, из интервью по вашей вакансии я вынес для себя, что многие уже плотно переходят на сигналы и тестовое задание было реализовано мной полностью на SingalApi
+## Задача
+Необходимо создать приложение для просмотра документов и добавления аннотаций.
+## Как добавлять и редактировать аннотации
+Для создания аннотации необходимо сделать двойной клик на странице документа. Аннотация появляется в режиме редактирования, в нем доступно изменение текста аннотации, а также изменение ее размера путем вытягивания язычка поля ввода. Для выхода из режима редактирования необходимо нажать enter.
+Перемещать аннотацию можно только в режиме просмотра.
+## Решение
+Основные моменты:
+- аннотация привязана к конкретной странице документа и не может быть перемещена на другую страницу. На самом деле, к этому пришел после попыток приладить DragAndDrop API, но из-за некоторых нюансов его поведения (по дефолту по канве переносится фантом объекта и обыгрывание этой ситуации требовало больше кода) пришлось от него отказаться. Вариант использовать cdkDrag, к сожалению, исключен условиями задачи. Это можно отнести к минусам реализаци.
+- позиционирование аннотации привязано к странице, для хранения значений не используются абсолютные величины, а используются процентные. Это позволяет видеть аннотацию в одном месте при любом масштабе изображения. Отнесу это к плюсам.
+- в реализации не хватает работы с текстом аннотаций при масштабировании изображений, при маленьком масштабе текст становится нечитаемым
+- проект реализован полность на сигналах и standalone-компонентах. Это отнесу к плюсам, так как проект angular развивается именно в этом направлении
+- в проект не добавлял проверки на ошибки запросов на бэк (чтение файла), это что можно было бы улучшить, отнесу к минусам реализации
+- Также из минусов - нет ленивой подгрузки страниц, при большом их количестве будет просадка по производительности
